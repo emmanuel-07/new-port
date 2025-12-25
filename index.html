@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akinfolarin Ayomide | Reborn Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#030712',
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass-premium {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* 3D Button Effects */
+        .btn-3d-primary {
+            transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+            box-shadow: 0 6px 0px 0px #1e40af;
+        }
+
+        .btn-3d-primary:active {
+            transform: translateY(4px) !important;
+            box-shadow: 0 2px 0px 0px #1e40af;
+        }
+
+        .btn-3d-glass {
+            transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.8);
+        }
+        
+        .dark .btn-3d-glass {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+
+        .btn-3d-glass:active {
+            transform: translateY(2px) !important;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mesh-bg {
+            background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
+        }
+
+        /* Modal & Mobile Menu Styles */
+        .modal-backdrop {
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-backdrop.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        #copy-toast {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(100px);
+        }
+        #copy-toast.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 dark:bg-deep-navy dark:text-slate-100 mesh-bg selection:bg-blue-100 dark:selection:bg-blue-900 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex justify-center pt-6 px-4">
+        <nav class="w-full max-w-5xl glass-nav rounded-3xl py-2 px-2 md:px-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 pl-2">
+                <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div>
+                    <span class="text-sm font-extrabold tracking-tight uppercase">Ayomide</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center bg-slate-100/50 dark:bg-slate-800/50 rounded-2xl p-1 gap-1">
+                <a href="#hero" class="px-5 py-2 text-[13px] font-semibold rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-all">Home</a>
+                <a href="#portfolio" class="px-5 py-2 text-[13px] font-semibold rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-all">Work</a>
+                <a href="#insights" class="px-5 py-2 text-[13px] font-semibold rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-all">Insights</a>
+                <a href="#contact" class="px-5 py-2 text-[13px] font-semibold rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-all">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-200/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-open" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-slate-200/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="#contact" class="magnetic hidden sm:flex px-5 py-2.5 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-xl text-[13px] font-bold shadow-md">
+                    Let's Talk
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full max-w-sm z-[60] bg-white dark:bg-slate-900 shadow-2xl p-8 md:hidden">
+        <div class="flex justify-between items-center mb-12">
+            <span class="text-lg font-black uppercase tracking-tighter">Menu</span>
+            <button id="menu-close" class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-6">
+            <a href="#hero" class="mobile-link text-3xl font-bold hover:text-blue-600 transition-colors">Home</a>
+            <a href="#portfolio" class="mobile-link text-3xl font-bold hover:text-blue-600 transition-colors">Projects</a>
+            <a href="#insights" class="mobile-link text-3xl font-bold hover:text-blue-600 transition-colors">Insights</a>
+            <a href="#contact" class="mobile-link text-3xl font-bold hover:text-blue-600 transition-colors">Contact</a>
+        </nav>
+        <div class="mt-auto pt-12 border-t border-slate-100 dark:border-slate-800 absolute bottom-8 left-8 right-8">
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fab fa-github"></i></a>
+                <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="hero" class="min-h-screen flex items-center px-6 pt-40 pb-20">
+        <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-16 items-center w-full">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-[1.1] tracking-tight">
+                    Engineering <span class="gradient-text">Scalable</span> Digital Experiences.
+                </h1>
+                <p class="text-base md:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-xl leading-relaxed">
+                    Software architect specializing in high-performance web applications that merge technical rigor with high-end aesthetics.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#portfolio" class="magnetic btn-3d-primary px-8 py-4 bg-blue-600 text-white rounded-2xl text-sm font-bold flex items-center gap-2">
+                        View Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="magnetic btn-3d-glass px-8 py-4 glass-premium rounded-2xl text-sm font-bold">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 glass-nav p-4 rounded-[3rem] shadow-2xl">
+                    <div class="w-full h-full rounded-[2.5rem] bg-slate-900 flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-terminal text-6xl text-blue-500/20"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (With Modals) -->
+    <section id="portfolio" class="py-32">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-extrabold mb-16">Selected Works</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer" onclick="openModal('vortex')">
+                    <div class="aspect-video rounded-4xl bg-slate-200 dark:bg-slate-800 overflow-hidden mb-6 relative shadow-xl">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-600/10 to-transparent flex items-center justify-center">
+                             <i class="fas fa-chart-line text-6xl text-blue-600/20 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-600 transition-colors">Vortex Trading Suite</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Real-time asset management platform with predictive analysis.</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer" onclick="openModal('moderna')">
+                    <div class="aspect-video rounded-4xl bg-slate-200 dark:bg-slate-800 overflow-hidden mb-6 relative shadow-xl">
+                         <div class="w-full h-full bg-gradient-to-br from-purple-600/10 to-transparent flex items-center justify-center">
+                             <i class="fas fa-shopping-bag text-6xl text-purple-600/20 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-purple-600 transition-colors">Moderna Store</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">High-conversion headless commerce engine focusing on speed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section (Blog) -->
+    <section id="insights" class="py-32 bg-slate-50 dark:bg-slate-900/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[10px] font-black uppercase tracking-[0.5em] text-blue-600 mb-4">Writing</h2>
+                <p class="text-3xl font-bold">Latest Insights</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="#" class="group p-8 rounded-3xl glass-premium border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all">
+                    <p class="text-[10px] font-bold text-blue-600 mb-4 uppercase">Architecture • Jan 2025</p>
+                    <h4 class="font-bold text-lg mb-4 leading-tight group-hover:text-blue-600 transition-colors">Scaling React Applications for 1M+ Users</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">Technical deep dive into state management and edge rendering strategies...</p>
+                </a>
+                <a href="#" class="group p-8 rounded-3xl glass-premium border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all">
+                    <p class="text-[10px] font-bold text-blue-600 mb-4 uppercase">Design • Dec 2024</p>
+                    <h4 class="font-bold text-lg mb-4 leading-tight group-hover:text-blue-600 transition-colors">The Psychology of Micro-interactions</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">Why tiny details in your UI contribute to massive user retention gains...</p>
+                </a>
+                <a href="#" class="group p-8 rounded-3xl glass-premium border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all">
+                    <p class="text-[10px] font-bold text-blue-600 mb-4 uppercase">Web3 • Nov 2024</p>
+                    <h4 class="font-bold text-lg mb-4 leading-tight group-hover:text-blue-600 transition-colors">Security First: Smart Contract Auditing</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">The essential checklist for deploying secure DeFi protocols in production...</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Improved Footer -->
+    <footer id="contact" class="pt-24 pb-12 bg-white dark:bg-deep-navy border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <!-- Branding & Copy -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <span class="text-xl font-extrabold uppercase tracking-tight">Ayomide</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-xs leading-relaxed">
+                        Building high-end digital experiences with a focus on performance, aesthetics, and user intent.
+                    </p>
+                    <!-- Enhanced Email Link with Copy -->
+                    <div class="group relative inline-flex items-center bg-slate-100 dark:bg-slate-800/50 p-2 pl-4 rounded-2xl border border-transparent hover:border-blue-500/30 transition-all">
+                        <span class="text-sm font-bold mr-4 select-all">hello@ayomide.dev</span>
+                        <button onclick="copyEmail(this)" class="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center shadow-sm hover:bg-blue-600 hover:text-white transition-all">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sitemap -->
+                <div>
+                    <h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-6 opacity-40">Navigation</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#hero" class="text-sm font-semibold hover:text-blue-600 transition-colors">Home</a></li>
+                        <li><a href="#portfolio" class="text-sm font-semibold hover:text-blue-600 transition-colors">Case Studies</a></li>
+                        <li><a href="#insights" class="text-sm font-semibold hover:text-blue-600 transition-colors">Insights</a></li>
+                    </ul>
+                </div>
+
+                <!-- Professional Socials -->
+                <div>
+                    <h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-6 opacity-40">Socials</h4>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="#" class="group flex items-center gap-3 text-sm font-semibold hover:text-blue-600 transition-all">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></span>
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="group flex items-center gap-3 text-sm font-semibold hover:text-blue-600 transition-all">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all"><i class="fab fa-github"></i></span>
+                                GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="group flex items-center gap-3 text-sm font-semibold hover:text-blue-600 transition-all">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-blue-400 group-hover:text-white transition-all"><i class="fab fa-twitter"></i></span>
+                                Twitter
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-40">© 2025 Ayomide. All Rights Reserved.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Status: Available for hire</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Toast -->
+    <div id="copy-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[200] px-6 py-3 bg-slate-900 text-white text-xs font-bold rounded-full shadow-2xl flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-400"></i>
+        Email copied to clipboard!
+    </div>
+
+    <!-- Project Modal Backdrop -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="modal-content w-full max-w-4xl max-h-[90vh] glass-nav rounded-[3rem] overflow-y-auto relative shadow-2xl p-8 md:p-12">
+            <button onclick="closeModal()" class="absolute top-8 right-8 w-12 h-12 rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:scale-110 transition-transform">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Theme Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Menu Logic
+        const menuOpen = document.getElementById('menu-open');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => mobileMenu.classList.toggle('open');
+        
+        menuOpen.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // 3. Magnetic Mouse Interaction (Feature 2)
+        const magnetics = document.querySelectorAll('.magnetic');
+        magnetics.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // 4. Email Copy Logic
+        function copyEmail(btn) {
+            const email = "hello@ayomide.dev";
+            const el = document.createElement('textarea');
+            el.value = email;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.add('show');
+            
+            const icon = btn.querySelector('i');
+            icon.classList.replace('fa-copy', 'fa-check');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                icon.classList.replace('fa-check', 'fa-copy');
+            }, 3000);
+        }
+
+        // 5. Project Case Study Modals (Feature 4)
+        const projectData = {
+            vortex: {
+                title: "Vortex Trading Suite",
+                tag: "Fintech Architecture",
+                desc: "Built a high-frequency trading dashboard utilizing WebSockets for real-time data streaming and specialized Web Workers for heavy data processing.",
+                stack: ["React", "TypeScript", "Node.js", "Redis", "AWS"],
+                challenges: "Handling over 10,000 price updates per second without UI jank. Solved using memoized virtualization and specialized state-batching logic."
+            },
+            moderna: {
+                title: "Moderna Store",
+                tag: "E-Commerce Experience",
+                desc: "A headless commerce solution focused on sub-second page loads and seamless mobile transitions.",
+                stack: ["Next.js", "GraphQL", "Shopify Engine", "Tailwind"],
+                challenges: "Optimizing LCP for high-resolution retina product images. Achieved a 98 Lighthouse score across all core metrics."
+            }
+        };
+
+        function openModal(id) {
+            const data = projectData[id];
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <div class="aspect-square rounded-3xl bg-slate-100 dark:bg-slate-800 mb-8 flex items-center justify-center">
+                            <i class="fas fa-code-branch text-7xl text-blue-500/20"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">${data.tag}</span>
+                        <h2 class="text-4xl font-extrabold mt-2 mb-6">${data.title}</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">${data.desc}</p>
+                        
+                        <div class="mb-8">
+                            <h4 class="font-bold text-sm mb-3 uppercase opacity-50">Stack</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${data.stack.map(s => `<span class="px-3 py-1 bg-blue-500/10 text-blue-600 rounded-full text-xs font-bold">${s}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-sm mb-3 uppercase opacity-50">Key Challenge</h4>
+                            <p class="text-sm italic">${data.challenges}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('project-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+    </script>
+</body>
+</html>
